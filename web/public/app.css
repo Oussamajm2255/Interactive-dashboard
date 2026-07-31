@@ -1,0 +1,78 @@
+/* Chrome, overlays and web-specific tweaks (loaded after plan.css). */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { font-family: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif; }
+
+/* full-page panel */
+.page { height: 100vh; display: flex; flex-direction: column; }
+.planroot.page { background: var(--desk); }
+.planroot .vp { overflow: hidden; touch-action: none; position: relative; }
+.planroot .canvas { transform-origin: 0 0; will-change: transform; }
+.planroot .tb-tools .pbtn, .planroot .tb-tools .shiftsel { cursor: pointer; }
+.linkbtn { text-decoration: none; }
+.brand-badge { display: inline-flex; align-items: center; justify-content: center; background: #0a23ca; border-radius: 10px; padding: 8px 13px; }
+.brand-logo { display: block; height: 22px; width: auto; }
+
+/* offline badge */
+.net { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono, monospace); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #1f9d54; }
+.net::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #1f9d54; }
+.net.off { color: #e2650f; }
+.net.off::before { background: #e2650f; animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+
+/* ---------- login ---------- */
+.login-wrap { min-height: 100vh; display: grid; place-items: center; background:
+  radial-gradient(1000px 600px at 100% -10%, rgba(10,35,202,.25), transparent 60%), #0b1224; }
+.login { width: min(400px, 92vw); background: #fff; border-radius: 18px; padding: 32px 30px; box-shadow: 0 30px 80px rgba(0,0,0,.4); text-align: center; }
+.login .badge { display: inline-flex; background: #0a23ca; border-radius: 12px; padding: 12px 16px; }
+.login .badge img { height: 24px; display: block; }
+.login h1 { font-size: 20px; margin: 18px 0 4px; color: #0b1224; }
+.login p { color: #6e7c89; font-size: 13px; margin: 0 0 20px; }
+.login input { width: 100%; text-align: center; font-size: 30px; letter-spacing: 10px; padding: 14px; border: 1px solid #dde3ea; border-radius: 12px; }
+.login button { width: 100%; margin-top: 14px; padding: 14px; border: none; border-radius: 12px; background: #0a23ca; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+.login .err { color: #c1121f; font-size: 13px; min-height: 18px; margin-top: 10px; }
+
+/* ---------- board status strip ---------- */
+.board-strip { flex: none; height: 56px; display: flex; align-items: stretch; background: #0b1224; color: #fff; border-top: 1px solid rgba(255,255,255,.09); }
+.ticker { flex: 1; min-width: 0; overflow: hidden; display: flex; align-items: center; }
+.ticker[hidden] { display: none; }
+.ticker-ico { flex: none; padding: 0 8px 0 18px; color: #ffd9c2; display: inline-flex; align-items: center; }
+.ticker-ico svg { width: 22px; height: 22px; }
+.ticker-track { flex: 1; white-space: nowrap; padding-left: 100%; font-size: 21px; font-weight: 600; color: #ffd9c2; animation: tickerScroll 24s linear infinite; }
+@keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+.board-timer { flex: none; display: flex; align-items: center; gap: 13px; padding: 0 28px; border-left: 1px solid rgba(255,255,255,.1); }
+.bt-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #8ea0c8; }
+.bt-time { font-size: 27px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 132px; text-align: right; }
+.board-timer.soon .bt-time { color: #ff9e7a; }
+.board-timer.break { background: linear-gradient(90deg, transparent, rgba(226,101,15,.25)); }
+.board-timer.break .bt-label, .board-timer.break .bt-time { color: #ffd9a8; }
+
+/* ---------- Andon (industrial) ---------- */
+.andon { position: fixed; inset: 0; z-index: 200; overflow: hidden; color: #fff; display: flex; flex-direction: column;
+  background: radial-gradient(120% 90% at 50% 42%, #e01625, #a50d18 68%, #7a0b13); animation: andonFlash 1.3s ease-in-out infinite; }
+.andon[hidden] { display: none; }
+@keyframes andonFlash { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.16); } }
+.andon-band { flex: none; height: 36px; background: repeating-linear-gradient(-45deg, #ffd400 0 26px, #171717 26px 52px); background-size: 73.6px 100%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
+.andon-band.top { animation: hazard 1.5s linear infinite; }
+.andon-band.bottom { animation: hazard 1.5s linear infinite reverse; }
+@keyframes hazard { from { background-position: 0 0; } to { background-position: 73.6px 0; } }
+.andon-corner { position: absolute; width: 48px; height: 48px; border: 4px solid rgba(255,255,255,.5); z-index: 2; }
+.andon-corner.tl { top: 50px; left: 28px; border-right: 0; border-bottom: 0; }
+.andon-corner.tr { top: 50px; right: 28px; border-left: 0; border-bottom: 0; }
+.andon-corner.bl { bottom: 50px; left: 28px; border-right: 0; border-top: 0; }
+.andon-corner.br { bottom: 50px; right: 28px; border-left: 0; border-top: 0; }
+.andon-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px; }
+.andon-beacon { position: relative; width: 210px; height: 210px; display: grid; place-items: center; }
+.andon-ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid rgba(255,255,255,.85); animation: andonPing 2.1s cubic-bezier(0,0,.2,1) infinite; }
+.andon-ring.d2 { animation-delay: .7s; } .andon-ring.d3 { animation-delay: 1.4s; }
+@keyframes andonPing { 0% { transform: scale(.34); opacity: .9; } 80% { opacity: 0; } 100% { transform: scale(1); opacity: 0; } }
+.andon-lamp { position: relative; width: 138px; height: 138px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.12); box-shadow: 0 0 0 3px rgba(255,255,255,.55), inset 0 0 55px rgba(255,214,120,.55); animation: andonPulse 1.3s ease-in-out infinite; }
+@keyframes andonPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.andon-lamp svg { width: 92px; height: 92px; }
+.andon-kicker { margin-top: 12px; font-size: 20px; font-weight: 700; letter-spacing: 6px; text-transform: uppercase; color: #ffe08a; }
+.andon-headline { font-size: clamp(72px, 12vw, 132px); line-height: .95; font-weight: 900; letter-spacing: 8px; margin-top: 4px; text-shadow: 0 4px 0 rgba(0,0,0,.18); }
+.andon-loc { display: inline-block; margin-top: 24px; font-size: clamp(32px, 4.6vw, 50px); font-weight: 800; background: #fff; color: #b4111c; padding: 8px 32px; border-radius: 6px; box-shadow: 0 0 0 6px rgba(255,255,255,.16); }
+.andon-loc:empty { display: none; }
+.andon-msg { margin-top: 22px; font-size: clamp(22px, 2.6vw, 32px); max-width: 72vw; line-height: 1.35; }
+.andon-msg:empty { display: none; }
+.andon-since { margin-top: 26px; font-family: var(--mono, monospace); font-size: 24px; letter-spacing: 3px; padding: 7px 20px; border: 1px solid rgba(255,255,255,.4); border-radius: 6px; background: rgba(0,0,0,.16); }

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panneau · Interactive Dashboard</title>
+  <link rel="stylesheet" href="/static/plan.css" />
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <div class="planroot page" id="studio">
+    <header class="tb">
+      <div class="tb-id"><h1>Atelier Coupe &amp; Confection</h1><p>Plan d'implantation · <span id="shift-lbl">Matin</span></p></div>
+      <div class="tb-stats" id="stats"></div>
+      <div class="tb-tools">
+        <div class="shiftsel" id="shiftsel">
+          <button data-shift="matin">Matin</button>
+          <button data-shift="apresmidi">Après-midi</button>
+          <button data-shift="nuit">Nuit</button>
+        </div>
+        <button class="pbtn" id="btn-excel">Importer Excel</button>
+        <button class="pbtn" id="btn-annonce">Annonce</button>
+        <button class="pbtn" id="btn-timer">Pause</button>
+        <button class="pbtn" id="btn-andon">Andon</button>
+        <button class="pbtn" id="btn-clear">Vider</button>
+        <a class="pbtn linkbtn" href="/display" target="_blank" rel="noopener">Écran</a>
+        <span class="net" id="net">Live</span>
+      </div>
+    </header>
+    <div class="body">
+      <main class="sheet"><div class="vp" id="vp"><div class="canvas" id="canvas"></div></div></main>
+      <aside class="rail">
+        <section class="sec">
+          <div class="sec-hd"><h2>Équipe</h2><span class="n" id="tn">0</span></div>
+          <p class="hint">Touchez un technicien, puis touchez le plan pour le placer. Pincez pour zoomer, glissez pour déplacer. Touchez une machine pour la suivre.</p>
+          <div id="techs"></div>
+        </section>
+      </aside>
+    </div>
+    <input type="file" id="excel-input" accept=".xlsx,.xls" hidden />
+  </div>
+  <script src="/static/client.js"></script>
+  <script src="/static/plan-consts.js"></script>
+  <script src="/static/plan-render.js"></script>
+  <script src="/static/panel.js"></script>
+</body>
+</html>

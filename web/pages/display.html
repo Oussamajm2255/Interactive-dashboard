@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Écran · Interactive Dashboard</title>
+  <link rel="stylesheet" href="/static/plan.css" />
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <div class="planroot planboard page">
+    <div class="plan-head">
+      <span class="brand-badge"><img class="brand-logo" src="/static/assets/Forvia%20logo.svg" alt="FORVIA" /></span>
+      <h1>Atelier Coupe &amp; Confection</h1>
+      <span class="plan-shift" id="board-shift">—</span>
+      <div class="sp" id="board-kpis"></div>
+      <span class="net" id="net" style="margin-left:16px">Live</span>
+    </div>
+    <div class="vp" id="board-vp"><div class="canvas" id="board-canvas"></div></div>
+    <footer class="board-strip">
+      <div class="ticker" id="ticker" hidden>
+        <span class="ticker-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h1.6l6.4 4V6L5.6 10H4a1 1 0 0 0-1 1Z"/><path d="M12 6l6.5-2.5v17L12 18"/><path d="M6 14.5V18a1.5 1.5 0 0 0 3 0"/></svg></span>
+        <div class="ticker-track" id="ticker-track"></div>
+      </div>
+      <div class="board-timer" id="board-timer">
+        <span class="bt-label" id="bt-label">Fin de poste</span>
+        <span class="bt-time" id="bt-time">--:--:--</span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="andon" id="andon" hidden>
+    <span class="andon-corner tl"></span><span class="andon-corner tr"></span>
+    <span class="andon-corner bl"></span><span class="andon-corner br"></span>
+    <div class="andon-band top"></div>
+    <div class="andon-body">
+      <div class="andon-beacon">
+        <span class="andon-ring"></span><span class="andon-ring d2"></span><span class="andon-ring d3"></span>
+        <span class="andon-lamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4l9.6 16.6H2.4L12 3.4Z"/><path d="M12 9.4v5"/><path d="M12 17.7h.01"/></svg></span>
+      </div>
+      <div class="andon-kicker">Alerte Andon · Maintenance</div>
+      <div class="andon-headline">ARRÊT</div>
+      <div class="andon-loc" id="andon-loc"></div>
+      <div class="andon-msg" id="andon-msg"></div>
+      <div class="andon-since" id="andon-since"></div>
+    </div>
+    <div class="andon-band bottom"></div>
+  </div>
+
+  <script src="/static/client.js"></script>
+  <script src="/static/plan-consts.js"></script>
+  <script src="/static/plan-render.js"></script>
+  <script src="/static/display.js"></script>
+</body>
+</html>

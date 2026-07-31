@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Connexion · Interactive Dashboard</title>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <div class="login-wrap">
+    <form class="login" id="f">
+      <span class="badge"><img src="/static/assets/Forvia%20logo.svg" alt="FORVIA" /></span>
+      <h1>Interactive Dashboard</h1>
+      <p>Entrez le code d'accès</p>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" autofocus />
+      <button type="submit">Entrer</button>
+      <div class="err" id="err"></div>
+    </form>
+  </div>
+  <script>
+    document.getElementById('f').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pin = document.getElementById('pin').value;
+      const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pin }) }).then((x) => x.json()).catch(() => ({}));
+      if (r.ok) location.href = '/panel'; else document.getElementById('err').textContent = r.error || 'Erreur';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+/* Plan d'implantation — all rules scoped under .planroot so the plant-layout
+   styling never leaks into (or inherits from) the rest of the app.
+   Web fonts removed for offline use; falls back to condensed/mono system fonts. */
+.planroot {
+  --paper:#FFFFFF; --desk:#EEF1F5; --ink:#12181E; --mut:#6E7C89; --mut2:#98A5B1;
+  --hair:#DDE3EA; --hair2:#EDF1F5; --chipb:#CDD6DF; --chipbg:#FFFFFF;
+  --cyan:#29ABE2; --red:#ED1C24; --orange:#F7941E; --black:#111820; --green:#00A651; --indigo:#2E3192;
+  --amber:#F08C00; --amberbg:#FFF3DC;
+  --disp:"Barlow Condensed","Arial Narrow","Segoe UI Condensed",system-ui,sans-serif;
+  --ui:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,ui-monospace,monospace;
+  --z:1;
+  background:var(--desk); color:var(--ink); font-family:var(--ui); font-size:13px; -webkit-font-smoothing:antialiased;
+}
+.planroot button,.planroot input,.planroot select{font:inherit;color:inherit}
+.planroot button{background:none;border:0;cursor:pointer}
+.planroot :focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.plan-app{display:flex;flex-direction:column;height:100%}
+
+/* header */
+.planroot .tb{display:flex;align-items:stretch;background:var(--paper);border-bottom:1px solid var(--hair);flex:none}
+.planroot .tb-id{padding:10px 18px;border-right:1px solid var(--hair);min-width:230px}
+.planroot .tb-id h1{margin:0;font-family:var(--disp);font-size:23px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1}
+.planroot .tb-id p{margin:3px 0 0;font-family:var(--mono);font-size:9.5px;color:var(--mut2);letter-spacing:.09em;text-transform:uppercase}
+.planroot .tb-stats{display:flex;flex:1;min-width:0;overflow-x:auto}
+.planroot .tb-stat{padding:10px 15px;border-right:1px solid var(--hair2);min-width:74px}
+.planroot .tb-stat b{display:block;font-family:var(--disp);font-size:24px;font-weight:600;line-height:1}
+.planroot .tb-stat span{display:block;margin-top:2px;font-family:var(--mono);font-size:9px;color:var(--mut2);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.planroot .tb-stat.hot b{color:var(--amber)}
+.planroot .tb-tools{display:flex;align-items:center;gap:8px;padding:0 14px;border-left:1px solid var(--hair)}
+.planroot .srch{position:relative}
+.planroot .srch input{width:130px;background:#F7F9FB;border:1px solid var(--hair);border-radius:3px;padding:7px 9px 7px 26px;font-family:var(--mono);font-size:12px}
+.planroot .srch svg{position:absolute;left:8px;top:50%;transform:translateY(-50%);color:var(--mut2)}
+.planroot .pbtn{border:1px solid var(--hair);border-radius:3px;padding:7px 11px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);white-space:nowrap;transition:.14s;background:var(--paper)}
+.planroot .pbtn:hover{border-color:var(--mut2);color:var(--ink)}
+.planroot .pbtn.on{border-color:var(--amber);color:var(--amber);background:var(--amberbg)}
+.planroot .zoom{display:flex;align-items:center;border:1px solid var(--hair);border-radius:3px;background:var(--paper)}
+.planroot .zoom button{padding:6px 9px;color:var(--mut);font-family:var(--mono);font-size:13px;line-height:1}
+.planroot .zoom button:hover{color:var(--ink)}
+.planroot .zoom span{font-family:var(--mono);font-size:9.5px;color:var(--mut2);min-width:38px;text-align:center;border-inline:1px solid var(--hair);padding:6px 0}
+
+/* shift selector */
+.planroot .shiftsel{display:flex;border:1px solid var(--hair);border-radius:3px;overflow:hidden}
+.planroot .shiftsel button{padding:7px 13px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);border-right:1px solid var(--hair)}
+.planroot .shiftsel button:last-child{border-right:0}
+.planroot .shiftsel button.on{background:var(--ink);color:#fff}
+
+.planroot .body{display:flex;flex:1;min-height:0}
+.planroot .sheet{flex:1;min-width:0;display:flex;flex-direction:column}
+.planroot .vp{flex:1;overflow:auto;padding:26px;background:var(--desk)}
+.planroot .canvas{position:relative;width:max-content;background:var(--paper);border:1px solid var(--hair);box-shadow:0 1px 3px rgba(16,24,32,.06);zoom:var(--z)}
+.planroot .plan{display:flex;align-items:flex-start;gap:20px;padding:22px}
+.planroot .pinlayer{position:absolute;inset:0;pointer-events:none;z-index:6}
+
+.planroot .pin{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:grab}
+.planroot .pin:active{cursor:grabbing}
+.planroot .pin:hover{z-index:30}
+.planroot .pin-av{width:31px;height:31px;border-radius:50%;background:var(--c);color:#fff;border:2.5px solid var(--paper);box-shadow:0 2px 7px rgba(16,24,32,.34);display:grid;place-items:center;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.02em;transition:.12s}
+.planroot .pin:hover .pin-av{transform:scale(1.12)}
+.planroot .pin .rm{position:absolute;top:-7px;right:-7px;width:17px;height:17px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;line-height:1;display:grid;place-items:center;border:1.5px solid var(--paper);opacity:0;transition:.12s;box-shadow:0 1px 3px rgba(16,24,32,.3)}
+.planroot .pin:hover .rm{opacity:1}
+.planroot .pin-nm{position:absolute;left:50%;top:calc(100% + 4px);transform:translateX(-50%);background:var(--paper);border:1.5px solid var(--c);border-radius:9px;padding:1px 7px;font-size:9.5px;font-weight:600;color:var(--ink);white-space:nowrap;line-height:1.6;box-shadow:0 1px 3px rgba(16,24,32,.16);pointer-events:none;transition:.12s}
+.planroot .pin:hover .pin-nm{background:var(--c);color:#fff;border-color:var(--c)}
+.planroot.nonames .pin-nm{display:none}
+.planroot .pin .lbl{position:absolute;left:50%;top:calc(100% + 27px);transform:translateX(-50%);background:var(--ink);color:#fff;padding:5px 8px;border-radius:3px;font-size:10px;line-height:1.45;white-space:nowrap;opacity:0;transition:.12s;pointer-events:none;box-shadow:0 3px 10px rgba(16,24,32,.25)}
+.planroot.nonames .pin .lbl{top:calc(100% + 7px)}
+.planroot .pin .lbl b{font-weight:600}.planroot .pin .lbl i{font-style:normal;opacity:.66;font-family:var(--mono);font-size:9px}
+.planroot .pin:hover .lbl{opacity:1}
+.planroot .pin.ghost{opacity:.35}
+.planroot.probe .pin,.planroot.probe .lbl{pointer-events:none}
+.planroot.dropmode .zone,.planroot.dropmode .cutbox,.planroot.dropmode .amsbox{outline:1px dashed var(--amber);outline-offset:4px}
+.planroot.dropmode .plan{cursor:copy}
+
+.planroot .zone{position:relative;border:3px solid var(--acc);padding:12px}
+.planroot .zone-nm{font-family:var(--disp);font-weight:700;font-size:30px;letter-spacing:.02em;color:var(--acc);line-height:1;white-space:nowrap}
+.planroot .zone-sub{font-family:var(--mono);font-size:9px;color:var(--mut2);letter-spacing:.09em;text-transform:uppercase;margin-top:3px}
+.planroot .band{display:flex;align-items:flex-end;gap:26px;margin:16px 0 12px}
+.planroot .band .grow{flex:1}
+.planroot .gcols{display:flex;align-items:flex-start;gap:14px}
+.planroot .grows{display:flex;flex-direction:column;gap:14px}
+.planroot .split{display:flex;align-items:flex-start;gap:26px}
+.planroot .ln{--la:var(--acc)}
+.planroot .ln-hd{display:flex;align-items:center;gap:5px;margin-bottom:6px;min-height:16px}
+.planroot .ln-nm{font-family:var(--disp);font-size:17px;font-weight:700;letter-spacing:.03em;color:var(--la);line-height:1;white-space:nowrap}
+.planroot .ln-n{font-family:var(--mono);font-size:9px;color:var(--mut2)}
+.planroot .flag{font-size:10px;line-height:1;cursor:help;color:var(--amber)}
+.planroot .ln-drop{border:1px dashed transparent;border-radius:3px;padding:1px 3px;margin:-1px -3px;transition:.12s}
+.planroot .ln-drop.dz{border-color:var(--amber);background:var(--amberbg)}
+.planroot .col{display:flex;flex-direction:column;gap:3px;padding-right:8px;border-right:3px solid var(--la)}
+.planroot .rowline{display:flex;align-items:flex-start;gap:8px}
+.planroot .rowline .rl-lb{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--disp);font-size:15px;font-weight:700;color:var(--la);letter-spacing:.04em;padding-top:6px;display:flex;align-items:center;gap:4px}
+.planroot .row{display:flex;flex-wrap:nowrap;gap:3px;padding-top:7px;border-top:3px solid var(--la)}
+.planroot .m{position:relative;display:flex;align-items:center;gap:5px;background:var(--chipbg);border:1px solid var(--chipb);border-radius:3px;padding:3px 6px 3px 4px;min-width:66px;text-align:left;transition:.12s}
+.planroot .m:hover{border-color:var(--la);box-shadow:0 0 0 2px color-mix(in srgb,var(--la) 16%,transparent)}
+.planroot .m .gl{flex:none;color:#7C8894;transition:.12s}
+.planroot .m:hover .gl{color:var(--la)}
+.planroot .mid{font-family:var(--mono);font-size:10.5px;font-weight:500;line-height:1.5;white-space:nowrap}
+.planroot .m.wide{min-width:88px}
+.planroot .m.vert{flex-direction:column;gap:2px;min-width:52px;padding:5px 4px}
+.planroot .m.foc{border-color:var(--amber);background:var(--amberbg);box-shadow:0 0 0 2px rgba(240,140,0,.28)}
+.planroot .m.foc .mid{color:#B36400;font-weight:600}
+.planroot .m.foc .gl{color:var(--amber)}
+.planroot.filtering .m{opacity:.16;filter:grayscale(1)}
+.planroot.filtering .m.match{opacity:1;filter:none}
+.planroot .leftwrap{position:relative;flex:none}
+.planroot .cutbox,.planroot .amsbox{position:absolute;background:transparent}
+.planroot .cutbox{border:3px solid var(--cyan)}
+.planroot .amsbox{border:3px solid var(--red)}
+.planroot .ztitle{position:absolute;font-family:var(--disp);font-weight:700;line-height:1;white-space:nowrap}
+.planroot .ztitle small{display:block;font-family:var(--mono);font-weight:400;color:var(--mut2);letter-spacing:.09em;text-transform:uppercase;margin-top:5px}
+.planroot .vlabel{position:absolute;writing-mode:vertical-rl;font-family:var(--disp);font-weight:700;color:var(--cyan);line-height:1;background:none;transition:.12s;text-align:left}
+.planroot .vlabel:hover{background:#E4F4FD;box-shadow:0 0 0 3px #E4F4FD}
+.planroot .vlabel.foc{background:var(--amberbg);color:#B36400;box-shadow:0 0 0 3px var(--amberbg)}
+.planroot .vbox{position:absolute;border:2px solid var(--red);border-radius:3px;background:var(--paper);display:flex;align-items:center;justify-content:center;transition:.12s}
+.planroot .vbox:hover{box-shadow:0 0 0 2px rgba(237,28,36,.2)}
+.planroot .vbox .mid{writing-mode:vertical-rl;font-family:var(--ui);font-weight:500;color:var(--ink);line-height:1;letter-spacing:.01em}
+.planroot .vbox.foc{border-color:var(--amber);background:var(--amberbg)}
+.planroot .vbox.foc .mid{color:#B36400;font-weight:600}
+.planroot .spare{border:3px solid var(--indigo);border-radius:12px;padding:8px 9px}
+.planroot .stamp{flex:none;display:flex;border-top:1px solid var(--hair);background:var(--paper);overflow-x:auto}
+.planroot .stamp div{padding:6px 14px;border-right:1px solid var(--hair2);font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--mut2);text-transform:uppercase;white-space:nowrap}
+.planroot .stamp div b{color:var(--mut);font-weight:500}
+
+/* rail */
+.planroot .rail{width:294px;flex:none;border-left:1px solid var(--hair);background:var(--paper);display:flex;flex-direction:column;overflow-y:auto}
+.planroot .sec{border-bottom:1px solid var(--hair)}
+.planroot .sec-hd{display:flex;align-items:center;gap:8px;padding:11px 14px 8px}
+.planroot .sec-hd h2{margin:0;font-family:var(--disp);font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.planroot .sec-hd .n{font-family:var(--mono);font-size:9.5px;color:var(--mut);background:#F1F4F8;padding:2px 6px;border-radius:2px}
+.planroot .sec-hd .sp{margin-left:auto}
+.planroot .hint{padding:0 14px 10px;font-size:11px;color:var(--mut);line-height:1.5}
+.planroot .tech{display:flex;align-items:center;gap:9px;padding:7px 14px;cursor:grab;border-left:3px solid transparent;transition:.12s}
+.planroot .tech:hover{background:#F6F8FA}
+.planroot .tech.armed{background:var(--amberbg);border-left-color:var(--amber)}
+.planroot .tech-i{min-width:0;flex:1}
+.planroot .tech-i b{display:block;font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.planroot .tech-r{display:block;margin-top:3px;background:none;border:1px solid var(--hair);border-radius:2px;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:var(--mut2);padding:1px 2px;cursor:pointer}
+.planroot .tech-r:hover{border-color:var(--mut2);color:var(--ink)}
+.planroot .tech-n{font-family:var(--mono);font-size:9.5px;color:var(--mut);padding:2px 5px;border:1px solid var(--hair);border-radius:2px}
+.planroot .tech.armed .tech-n{border-color:var(--amber);color:var(--amber)}
+.planroot .av{width:21px;height:21px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--mono);font-size:8.5px;font-weight:600;color:#fff;background:var(--c);border:1.5px solid var(--paper);box-shadow:0 0 0 1px rgba(16,24,32,.1)}
+.planroot .av.big{width:28px;height:28px;font-size:10.5px}
+.planroot .addf{display:flex;gap:5px;padding:0 14px 12px}
+.planroot .addf input,.planroot .addf select{background:#F7F9FB;border:1px solid var(--hair);border-radius:3px;padding:6px 7px;font-size:11.5px;min-width:0}
+.planroot .addf input{flex:1}
+.planroot .addf select{width:84px;font-family:var(--mono);font-size:10px}
+.planroot .addf button{border:1px solid var(--hair);border-radius:3px;padding:0 10px;color:var(--mut);font-size:15px}
+.planroot .addf button:hover{border-color:var(--green);color:var(--green)}
+.planroot .placed{display:flex;align-items:center;gap:8px;padding:6px 14px;font-size:12px}
+.planroot .placed:hover{background:#F6F8FA}
+.planroot .placed .zc{width:8px;height:8px;border-radius:2px;background:var(--c);flex:none}
+.planroot .placed .l{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.planroot .placed .l span{font-family:var(--mono);font-size:9.5px;color:var(--mut2);display:block}
+.planroot .placed button{color:var(--mut2);font-size:14px;padding:0 2px}
+.planroot .placed button:hover{color:var(--red)}
+.planroot .foc-i{display:flex;align-items:center;gap:8px;padding:6px 14px;font-size:12px}
+.planroot .foc-i:hover{background:#F6F8FA}
+.planroot .foc-i .k{font-family:var(--mono);font-size:11px;color:#B36400;font-weight:500;min-width:56px}
+.planroot .foc-i .l{font-size:10.5px;color:var(--mut);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.planroot .foc-i button{color:var(--mut2);font-size:14px;padding:0 2px}
+.planroot .foc-i button:hover{color:var(--red)}
+.planroot .res{display:flex;align-items:baseline;gap:8px;padding:4px 14px;font-size:11px}
+.planroot .res:hover{background:#F6F8FA}
+.planroot .res b{font-family:var(--mono);font-size:10.5px;font-weight:500;min-width:44px}
+.planroot .res span{color:var(--mut);flex:1}
+.planroot .res span em{font-style:normal;color:var(--green);font-weight:500}
+.planroot .res span s{color:var(--mut2)}
+.planroot .empty{padding:2px 14px 14px;font-size:11.5px;color:var(--mut2);line-height:1.5;font-style:italic}
+.planroot .legend{display:flex;flex-wrap:wrap;gap:5px 12px;padding:2px 14px 14px}
+.planroot .lg{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;color:var(--mut);letter-spacing:.05em;text-transform:uppercase}
+.planroot .lg i{width:9px;height:9px;border-radius:2px;background:var(--c);display:block}
+
+/* fullscreen overlay shell (panel) */
+.plan-studio{position:fixed;inset:0;z-index:70;animation:planIn .2s ease}
+.plan-studio[hidden]{display:none}
+@keyframes planIn{from{opacity:0}to{opacity:1}}
+.plan-exit{border:1px solid var(--hair);border-radius:3px;padding:7px 12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--ink)}
+/* panel viewport: pinch-zoom + drag-pan via transform (no native scroll) */
+.plan-studio .vp{overflow:hidden;touch-action:none;position:relative}
+.plan-studio .canvas{transform-origin:0 0;will-change:transform}
+.plan-saved{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);white-space:nowrap}
+
+/* big-screen (read-only) variant */
+.planboard{background:var(--desk);display:flex;flex-direction:column}
+.planboard .plan-head{display:flex;align-items:center;gap:16px;padding:8px 22px;background:var(--paper);border-bottom:1px solid var(--hair);flex:none}
+.planboard .plan-head .brand-badge{padding:6px 10px;border-radius:7px}
+.planboard .plan-head .brand-logo{height:16px}
+.planboard .plan-head h1{margin:0;font-family:var(--disp);font-size:22px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.planboard .plan-head .kpi b{font-size:22px}
+.planboard .plan-shift{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--ink);padding:5px 12px;border-radius:3px}
+.planboard .plan-head .sp{margin-left:auto;display:flex;gap:22px}
+.planboard .plan-head .kpi{text-align:right}
+.planboard .plan-head .kpi b{display:block;font-family:var(--disp);font-size:26px;line-height:1}
+.planboard .plan-head .kpi span{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut2)}
+.planboard .vp{flex:1;overflow:hidden;position:relative;
+  background:
+    linear-gradient(rgba(16,24,32,.045) 1px, transparent 1px) 0 0/30px 30px,
+    linear-gradient(90deg, rgba(16,24,32,.045) 1px, transparent 1px) 0 0/30px 30px,
+    #E7ECF2}
+/* scaled + centered by JS via translate()+scale() with a top-left origin.
+   One uniform transform = no per-box rounding, so pins stay locked to machines. */
+.planboard .canvas{position:absolute;left:0;top:0;zoom:1;transform-origin:0 0;
+  border:none;border-radius:16px;box-shadow:0 18px 55px rgba(16,24,32,.18)}
+
+/* ===== board "hero" enhancements — VISUAL ONLY =====
+   These must never change geometry (padding/margin/gap/font-size/size). The plan
+   layout has to be pixel-identical to the panel or technician pins (stored in the
+   panel's coordinate space) won't overlay the same machines on the board. */
+/* zone territories */
+.planboard .zone{border-radius:13px;background:color-mix(in srgb,var(--acc) 5%,#fff);
+  box-shadow:0 4px 22px rgba(16,24,32,.09),inset 0 0 0 1px color-mix(in srgb,var(--acc) 22%,transparent)}
+.planboard .zone-nm{text-shadow:0 1px 0 #fff}
+.planboard .cutbox{border-radius:13px;background:color-mix(in srgb,var(--cyan) 4%,#fff)}
+.planboard .amsbox{border-radius:13px;background:color-mix(in srgb,var(--red) 4%,#fff)}
+
+/* line cards + name pills (background/radius only) */
+.planboard .col{background:color-mix(in srgb,var(--la) 6%,transparent);border-radius:0 7px 7px 0}
+.planboard .row{background:color-mix(in srgb,var(--la) 6%,transparent);border-radius:0 0 7px 7px}
+.planboard .ln-drop{background:color-mix(in srgb,var(--la) 14%,#fff);border-radius:5px}
+
+/* machine chips (color/shape only) */
+.planboard .m{border-radius:6px;border-color:#D3DAE2;box-shadow:0 1px 2px rgba(16,24,32,.07)}
+.planboard .m .gl{color:var(--la)}
+.planboard .vbox{border-radius:6px;box-shadow:0 1px 4px rgba(16,24,32,.1)}
+.planboard .vbox .mid{font-weight:600}
+
+/* ===== focused machine — "under surveillance" animation (panel + board) ===== */
+.planroot .m.foc,.planroot .vbox.foc,.planroot .vlabel.foc{
+  z-index:4;animation:focBreath 2.2s ease-in-out infinite}
+.planroot .m.foc::after,.planroot .vbox.foc::after,.planroot .vlabel.foc::after{
+  content:'';position:absolute;inset:-2px;border-radius:inherit;border-radius:7px;
+  border:2px solid var(--amber);pointer-events:none;will-change:transform,opacity;
+  animation:focPing 1.9s cubic-bezier(0,0,.2,1) infinite}
+@keyframes focBreath{
+  0%,100%{box-shadow:0 0 0 2px rgba(240,140,0,.5),0 0 8px rgba(240,140,0,.35)}
+  50%{box-shadow:0 0 0 3px rgba(240,140,0,.68),0 0 22px rgba(240,140,0,.62)}}
+@keyframes focPing{
+  0%{transform:scale(1);opacity:.75}
+  70%{opacity:0}
+  100%{transform:scale(1.7);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .planroot .m.foc,.planroot .vbox.foc,.planroot .vlabel.foc{animation:none;box-shadow:0 0 0 3px rgba(240,140,0,.5),0 0 16px rgba(240,140,0,.45)}
+  .planroot .m.foc::after,.planroot .vbox.foc::after,.planroot .vlabel.foc::after{animation:none;opacity:.6}}
+
+/* bolder technician pins */
+.planboard .pin-av{width:92px;height:92px;font-size:26px;border-width:4px;box-shadow:0 6px 20px rgba(16,24,32,.5)}
+.planboard .pin-nm{font-size:15px;font-weight:700;border-width:2px;padding:2px 10px;box-shadow:0 2px 6px rgba(16,24,32,.2)}
+
+/* ===== real technician photos + bigger, clearer avatars ===== */
+.planroot .pin-av{width:70px;height:70px;font-size:20px}
+.planroot .av.big{width:42px;height:42px;font-size:14px}
+.planroot .pin-av.photo,.planroot .av.photo{
+  background-size:cover;background-position:center 20%;background-repeat:no-repeat;color:transparent}
+.planroot .av.photo{border-color:#fff}
+.planroot .pin-av.photo{border-color:#fff}
